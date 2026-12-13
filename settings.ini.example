@@ -8,3 +8,4 @@ default_timeout=10
 calendar=<link to an .ICS download>
 holidays=<link to an .ICS download>
 shabbos_until=
+events_to_include = Shacharis,Selichos,Tallis,KolNidre,Maariv,Mincha,Megillah

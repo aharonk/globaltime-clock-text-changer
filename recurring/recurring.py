@@ -32,6 +32,7 @@ silent_yamim_tovim = [
 def get_calendar():
     try:
         shul_cal_url = settings.get('Recurring', 'calendar')
+        included_summaries = settings.get('Recurring', 'events_to_include').split(",")
     except configparser.Error as e:
         print(e)
         return None
@@ -69,7 +70,7 @@ def get_calendar():
         elif line_data[0] == 'DTSTART':
             dt = isoparse(line_data[1]).astimezone(local_tz) # .strftime("%B %d, %Y, %I:%M %p")
         elif line_data[0] == 'END':
-            if dt != '' and summary in ('Shacharis', 'Selichos', 'Tallis', 'KolNidre', 'Maariv', 'Mincha', 'Megillah'): # Machatzis HaShekel
+            if dt != '' and summary in included_summaries: # Machatzis HaShekel
                 all_days[dt] = summary
             summary = dt = ''
 
